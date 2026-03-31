@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>серёжетмаленький квест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #12121a;
+      --line: #2a2a36;
+      --pink: #ff4d8d;
+      --lime: #c8ff00;
+      --cyan: #4deeea;
+      --text: #f4f4f7;
+      --muted: #8b8b9e;
+      --ok: #3dff9c;
+      --err: #ff5c5c;
+      --shadow: 5px 5px 0 #000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 100% 60% at 50% -20%, rgba(255, 77, 141, 0.18), transparent),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(77, 238, 234, 0.08), transparent);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 1rem 1rem 2.5rem;
+      font-size: 15px;
+    }
+    .wrap { max-width: 26rem; margin: 0 auto; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      border: 2px solid #000;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .tag-pink { background: var(--pink); color: #111; }
+    .tag-lime { background: var(--lime); color: #111; }
+    .tag-cyan { background: var(--cyan); color: #111; }
+    h1 {
+      font-family: "Unbounded", ui-sans-serif, sans-serif;
+      font-size: clamp(1.5rem, 6vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 0.35rem 0;
+      background: linear-gradient(110deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 1.25rem;
+    }
+    .letter {
+      border: 3px solid #000;
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      margin-bottom: 1rem;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .letter p { margin: 0 0 0.75rem 0; }
+    .letter p:last-child { margin-bottom: 0; }
+    .drop { font-family: "Unbounded", sans-serif; font-size: 1.05rem; color: var(--lime); }
+    .tldr {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-left: 3px solid var(--pink);
+      padding-left: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    section {
+      background: var(--card);
+      border: 3px solid #000;
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    section h2 {
+      font-family: "Unbounded", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      margin: 0 0 0.55rem 0;
+      line-height: 1.3;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      border: 3px solid #000;
+      background: #1a1a24;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: inherit;
+      box-shadow: 3px 3px 0 #000;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 3px 3px 0 var(--pink);
+    }
+    .row { margin-bottom: 0.35rem; }
+    .check {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      min-height: 1.25em;
+    }
+    .check.ok { color: var(--ok); }
+    .check.err { color: var(--err); }
+    .flavor {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+    .cta-wrap {
+      border: 3px solid #000;
+      border-radius: 16px;
+      padding: 1rem;
+      background: linear-gradient(135deg, #1f1528, #15151f);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    button {
+      width: 100%;
+      font-family: "Unbounded", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.85rem 1rem;
+      border: 3px solid #000;
+      border-radius: 14px;
+      background: var(--lime);
+      color: #111;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    button:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #000; }
+    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+    .hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.65rem; line-height: 1.35; }
+    .final {
+      display: none;
+      border-color: var(--pink);
+      background: linear-gradient(180deg, #1a121f 0%, var(--card) 40%);
+    }
+    .final.visible { display: block; }
+    .final h2 { color: var(--pink); font-size: 0.85rem; }
+    .time {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(1.35rem, 7vw, 1.95rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 0.5rem 0 0.35rem;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      text-shadow: 3px 3px 0 #000;
+      font-variant-numeric: tabular-nums;
+    }
+    ul.notes {
+      margin: 0.75rem 0 0 0;
+      padding: 0 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    ul.notes li { margin-bottom: 0.45rem; }
+    a.vklink {
+      display: block;
+      text-align: center;
+      margin: 0.85rem 0 0.5rem;
+      padding: 0.75rem 1rem;
+      border: 3px solid #000;
+      border-radius: 14px;
+      background: #0077ff;
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    a.vklink:hover { filter: brightness(1.08); transform: translate(-1px, -1px); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.7rem;
+      margin-top: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tags">
+      <span class="tag tag-pink">дурынде моей</span>
+      <span class="tag tag-lime">муррр</span>
+      <span class="tag tag-cyan">обнимаю</span>
+    </div>
+    <h1>котенок, это тебе</h1>
+    <p class="sub">когда будет уютно и никуда не спешишь</p>
+
+    <div class="letter">
+      <p class="drop">привет, мой заяц. я тут соскучился, пока это собирал.</p>
+      <p>ниже пять маленьких загадок: <strong>месяц</strong>, когда мы познакомились; <strong>цифры номера телефона</strong>; одно <strong>короткое слово</strong>но оч милое слово; <strong>разница в возрасте</strong> в месяцах; и сколько раз мы использовали <strong>🙄</strong> в чатике. сложи цифры в таймкод и дальше открой ссылку на этом моменте.</p>
+      <p><strong>пять цифр подряд</strong> складываются в время <strong>ч:мм:сс</strong>: первая - часы, две следующие минуты, две последние секунды.</p>
+      
+    </div>
+
+    <!-- ответы 1,2,3,1,1 → 1:23:11 (Зверополис) -->
+    <section>
+      <h2>01 // когда мы познакомились</h2>
+      <p>какой <strong>номер месяца</strong>, в котором мы с тобой <strong>познакомились</strong> -  <strong>«привет, я с дв»</strong>, кринж, согл вхвхв. эта цифра - <strong>часы</strong> в таймкоде.</p>
+      
+      <div class="row">
+        <label>ответ</label>
+        <input type="text" id="a1" inputmode="numeric" maxlength="2" autocomplete="off" />
+      </div>
+      <div class="check" id="c1"></div>
+    </section>
+
+    <section>
+      <h2>02 // наши номера</h2>
+      <p>возьми <strong>предпоследнюю цифру своего номера</strong> и <strong>вычти из неё предпоследнюю цифру моего номера</strong> так же. получившуюся <strong>одну цифру</strong> запиши как <strong>первая цифра минут</strong>.</p>
+
+      <div class="row">
+        <label>ответ</label>
+        <input type="text" id="a2" inputmode="numeric" maxlength="2" autocomplete="off" />
+      </div>
+      <div class="check" id="c2"></div>
+    </section>
+
+    <section>
+      <h2>03 // ответ на мурчание</h2>
+      <p>Каждый раз когда я пишу <strong>муррр</strong> ты отвечаешь этим словом, посчитай только <strong>буквы</strong> в <strong>твоём</strong> ответе. это число — <strong>вторая цифра минут</strong>.</p>
+      <p class="flavor">муррр епта</p>
+      <div class="row">
+        <label>ответ</label>
+        <input type="text" id="a3" inputmode="numeric" maxlength="2" autocomplete="off" />
+      </div>
+      <div class="check" id="c3"></div>
+    </section>
+
+    <section>
+      <h2>04 // кто кого старше</h2>
+      <p>на сколько <strong>месяцев</strong> я тебя <strong>старше</strong>? от этого числа <strong>отними 5</strong> - что получится, та <strong>одна цифра</strong> и есть <strong>первая цифра секунд</strong> в таймкоде.</p>
+      <p class="flavor">когда будешь считать - округли, эти пару дней ничего не меняют вххвхв</p>
+      <div class="row">
+        <label>ответ</label>
+        <input type="text" id="a4" inputmode="numeric" maxlength="2" autocomplete="off" />
+      </div>
+      <div class="check" id="c4"></div>
+    </section>
+
+    <section>
+      <h2>05 // сколько раз был этот эмодзи</h2>
+      <p>посчитай, сколько раз в <strong>чатике в тг</strong> встретился эмодзи <strong>🙄</strong>. возьми получившееся <strong>число целиком</strong> и выпиши <strong>первую цифру</strong> этого числа. она — <strong>вторая цифра секунд</strong>.</p>
+      <p class="flavor">надеюсь ты умеешь пользоваться поиском вхвхвх</p>
+      <div class="row">
+        <label>ответ</label>
+        <input type="text" id="a5" inputmode="numeric" maxlength="2" autocomplete="off" />
+      </div>
+      <div class="check" id="c5"></div>
+    </section>
+
+    <div class="cta-wrap">
+      <button type="button" id="btn">проверить и заглянуть внутрь</button>
+      <p class="hint">пам пам пам</p>
+    </div>
+
+    <section class="final" id="final">
+      <h2>вот, держи</h2>
+      <p style="text-align:center;margin:0;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);">куда перемотать в плеере</p>
+      <div class="time" id="tc">1:23:11</div>
+      
+      <a class="vklink" href="https://vkvideo.ru/video-220018529_456248143?list=ln-HRP0P76zWGNrDzgJD2&amp;t=1h23m21s&amp;t=1h23m11s" target="_blank" rel="noopener noreferrer">открыть «зверополис» во VK</a>
+      <p><strong>«Зверополис 2»</strong></p>
+      <p>поставь на <strong>1:23:11</strong> — там <strong>Джуди</strong> находит <strong>Ника</strong> после всего, что пошло по одному месту. Они признаются, что <strong>без друг друга не справияся</strong>. мне эта сцена напоминает, как иногда хочется тихо сказать «ты мне очень нужен» с обнимашками в конце.</p>
+      
+      <ul class="notes">
+        
+
+      <p style="margin-top:1rem;font-weight:600;">ты мне очень дорог. люблю тебя, заяц 💗</p>
+    </section>
+
+    <footer>продакшн слава мэрлоу </footer>
+  </div>
+
+  <script>
+    (function () {
+      var answers = ["1", "2", "3", "1", "1"];
+      var inputs = [
+        document.getElementById("a1"),
+        document.getElementById("a2"),
+        document.getElementById("a3"),
+        document.getElementById("a4"),
+        document.getElementById("a5")
+      ];
+      var checks = [
+        document.getElementById("c1"),
+        document.getElementById("c2"),
+        document.getElementById("c3"),
+        document.getElementById("c4"),
+        document.getElementById("c5")
+      ];
+      var btn = document.getElementById("btn");
+      var finalEl = document.getElementById("final");
+      var tcEl = document.getElementById("tc");
+      var ourcodeEl = document.getElementById("ourcode");
+
+      function norm(v) {
+        return String(v || "").trim().replace(/\s/g, "");
+      }
+
+      function normDigit(v) {
+        v = norm(v);
+        if (/^\d+$/.test(v)) return String(parseInt(v, 10));
+        return v;
+      }
+
+      function verifyOne(i) {
+        var v = normDigit(inputs[i].value);
+        var ok = v === answers[i];
+        checks[i].className = "check " + (ok ? "ok" : "err");
+        checks[i].textContent = ok ? "да, всё так, мой хороший" : (v !== "" ? "почти " : "одна цифра сюда");
+        return ok;
+      }
+
+      btn.addEventListener("click", function () {
+        var all = true;
+        for (var i = 0; i < 5; i++) {
+          if (!verifyOne(i)) all = false;
+        }
+        if (all) {
+          var h = answers[0];
+          var mm = answers[1] + answers[2];
+          var ss = answers[3] + answers[4];
+          tcEl.textContent = h + ":" + mm + ":" + ss;
+          if (ourcodeEl) ourcodeEl.textContent = answers.join("");
+          finalEl.classList.add("visible");
+          finalEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          btn.textContent = "уже открылось — чуть выше";
+          btn.disabled = true;
+        }
+      });
+
+      inputs.forEach(function (inp) {
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") btn.click();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
